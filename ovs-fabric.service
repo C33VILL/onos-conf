@@ -1,0 +1,12 @@
+[Unit]
+Description=Configuracion OVS del fabric Spine-Leaf
+After=openvswitch-switch.service
+Requires=openvswitch-switch.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/ovs-fabric.sh
+
+[Install]
+WantedBy=multi-user.target
